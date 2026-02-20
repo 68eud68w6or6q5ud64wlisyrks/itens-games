@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itens Games</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f0f1a;
+    color:white;
+}
+
+header{
+    background:linear-gradient(90deg,#00f7ff,#0066ff);
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:40px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#1a1a2e;
+    padding:20px;
+    border-radius:15px;
+    width:250px;
+    text-align:center;
+    box-shadow:0 0 20px #00f7ff50;
+}
+
+button{
+    background:#00f7ff;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#00c3ff;
+}
+
+.pix-box{
+    background:#141427;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+    margin-top:10px;
+}
+
+#chat{
+    display:none;
+    background:#141427;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<header>ITENS GAMES</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Strawberry Elephant Divine</h2>
+<p>Preço: R$ <span id="precoStraw">25</span></p>
+<p id="estoqueStraw">Em estoque</p>
+<button onclick="comprar('straw')">Comprar</button>
+</div>
+
+<div class="card">
+<h2>Anububu Infinity</h2>
+<p>Preço: R$ <span id="precoAnu">150</span></p>
+<p id="estoqueAnu">Em estoque</p>
+<button onclick="comprar('anu')">Comprar</button>
+</div>
+
+</div>
+
+<div class="pix-box" id="pixArea" style="display:none;">
+<h3>Pague via Pix</h3>
+<p>Chave Pix:</p>
+<input type="text" id="pixKey" value="a46c1de6-bf6e-440e-bf36-64cec0d1d9c1" readonly>
+<br>
+<button onclick="copiarPix()">Copiar Chave</button>
+
+<br><br>
+<input type="text" id="cupom" placeholder="Digite o cupom">
+<button onclick="aplicarCupom()">Aplicar Cupom</button>
+
+<br><br>
+<button onclick="confirmarPagamento()">Já paguei</button>
+</div>
+
+<div id="chat">
+<h3>Chat de Confirmação</h3>
+<p>Pagamento recebido ✅</p>
+<p>Obrigado por comprar na Itens Games!</p>
+<textarea placeholder="Escreva aqui..." style="width:100%;height:80px;"></textarea>
+</div>
+
+<script>
+
+let itemSelecionado = "";
+let desconto = false;
+
+function comprar(item){
+    if(localStorage.getItem(item+"Estoque") === "acabou"){
+        alert("Item sem estoque!");
+        return;
+    }
+    itemSelecionado = item;
+    document.getElementById("pixArea").style.display = "block";
+}
+
+function copiarPix(){
+    let chave = document.getElementById("pixKey");
+    chave.select();
+    document.execCommand("copy");
+    localStorage.setItem("pixSalvo", chave.value);
+    alert("Chave copiada!");
+}
+
+function aplicarCupom(){
+    let cupom = document.getElementById("cupom").value;
+    if(cupom === "cupomYT15"){
+        desconto = true;
+        alert("Cupom aplicado! 30% OFF");
+    }else{
+        alert("Cupom inválido");
+    }
+}
+
+function confirmarPagamento(){
+    if(itemSelecionado === "") return;
+
+    localStorage.setItem(itemSelecionado+"Estoque","acabou");
+
+    if(itemSelecionado === "straw"){
+        document.getElementById("estoqueStraw").innerText = "Sem estoque";
+    }
+
+    if(itemSelecionado === "anu"){
+        document.getElementById("estoqueAnu").innerText = "Sem estoque";
+    }
+
+    document.getElementById("pixArea").style.display = "none";
+    document.getElementById("chat").style.display = "block";
+}
+
+window.onload = function(){
+    if(localStorage.getItem("strawEstoque") === "acabou"){
+        document.getElementById("estoqueStraw").innerText = "Sem estoque";
+    }
+    if(localStorage.getItem("anuEstoque") === "acabou"){
+        document.getElementById("estoqueAnu").innerText = "Sem estoque";
+    }
+}
+
+</script>
+
+</body>
+  </html>
